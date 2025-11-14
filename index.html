@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake ? Play in your browser</title>
+    <meta name="description" content="Classic Snake game implemented in HTML, CSS, and JavaScript. Play instantly in your browser." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2300c16a'/><path d='M25 60c10 10 40 10 50 0 10-10 10-25 0-35-8-8-22-8-30 0-6 6-6 15 0 21 5 5 13 5 18 0' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1 class="title">Snake</h1>
+        <div class="stats">
+          <div class="stat"><span class="label">Score</span><span id="score" class="value">0</span></div>
+          <div class="stat"><span class="label">Best</span><span id="best" class="value">0</span></div>
+          <div class="stat">
+            <span class="label">Speed</span>
+            <select id="speed" aria-label="Speed">
+              <option value="8">Slow</option>
+              <option value="12" selected>Normal</option>
+              <option value="16">Fast</option>
+              <option value="22">Insane</option>
+            </select>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="btn-start" class="btn primary" type="button">Start</button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-reset" class="btn" type="button">Reset</button>
+        </div>
+      </header>
+
+      <main class="playfield">
+        <div class="canvas-wrap">
+          <canvas id="game" width="640" height="480" aria-label="Snake game canvas" role="img"></canvas>
+          <div id="overlay" class="overlay hidden" aria-live="polite"></div>
+        </div>
+        <div class="help">
+          <p><strong>Keys</strong>: Arrow keys / WASD to move ? P to pause ? R to reset</p>
+        </div>
+      </main>
+
+      <footer class="app__footer">
+        <div class="dpad" aria-label="Mobile controls">
+          <button class="pad up" data-dir="up" aria-label="Up">?</button>
+          <div class="middle">
+            <button class="pad left" data-dir="left" aria-label="Left">?</button>
+            <button class="pad right" data-dir="right" aria-label="Right">?</button>
+          </div>
+          <button class="pad down" data-dir="down" aria-label="Down">?</button>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>
